@@ -1,0 +1,333 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historical Data - FloodGuard AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">&#9875;</div>
+        <div>
+          <h1>FloodGuard AI</h1>
+          <p>Nepal Early Warning</p>
+        </div>
+      </div>
+      <div class="nav-label">Platform</div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="monitoring.html">Flood Monitoring</a>
+        <a href="prediction.html">AI Prediction</a>
+        <a href="map.html">Live Flood Map</a>
+        <a href="alerts.html">Alert System <span class="badge">2 active</span></a>
+        <a href="history.html" class="active">Historical Data</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="sidebar-note">
+        <strong>Demo data mode</strong>
+        Charts and records on this page use sample/demo values for illustration.
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="mobile-header">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+        <div class="m-title">FloodGuard AI</div>
+        <div style="font-size:12px;color:#6ee7b7;">Demo mode</div>
+      </div>
+
+      <header class="topbar">
+        <div>
+          <div class="tagline">Records & trends</div>
+          <div class="sub">Historical rainfall, river levels and flood events</div>
+        </div>
+        <div class="topbar-right">
+          <div>Last data refresh (demo)</div>
+          <div class="time">2026-12-22 14:22 NPT <span class="status-pill">Platform operational</span></div>
+        </div>
+      </header>
+
+      <main class="content">
+        <p class="page-label">Records & trends</p>
+        <h2 class="page-title">Historical Data</h2>
+        <p class="page-desc">Explore rainfall and river-level trends, review notable past flood events, and download demo reports for planning and communication.</p>
+
+        <div class="demo-banner">
+          <strong>Demo data:</strong> Charts and records on this page use sample/demo values for illustration. Historical event descriptions are simplified summaries for awareness, not official records.
+        </div>
+
+        <div class="grid-2-equal">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Monthly rainfall pattern</h2>
+                <p>Typical monsoon distribution (demo, mm)</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="bar-chart" id="monthlyChart" style="height:260px;"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Weekly rainfall (recent)</h2>
+                <p>Last 7 days sample (demo, mm)</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="bar-chart" id="weeklyChart" style="height:260px;"></div>
+              <p class="muted" style="font-size:12px; margin-top:10px;">Blue bars show daily rainfall. Values are simulated for demonstration.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>River levels (selected day sample)</h2>
+              <p>Comparison of key rivers (meters, demo)</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Koshi (m)</th>
+                    <th>Narayani (m)</th>
+                    <th>Karnali (m)</th>
+                  </tr>
+                </thead>
+                <tbody id="riverHistoryTable"></tbody>
+              </table>
+            </div>
+            <p class="muted" style="font-size:12px; margin-top:10px;">Sample intraday readings for demonstration only.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Notable flood events (reference)</h2>
+              <p>Simplified examples of past flood impacts in Nepal</p>
+            </div>
+            <div>
+              <select id="yearFilter" style="width:auto; min-width:140px;">
+                <option value="All">All years</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Year</th>
+                    <th>Location</th>
+                    <th>River/system</th>
+                    <th>Impact (summary)</th>
+                    <th>Severity</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTable"></tbody>
+              </table>
+            </div>
+            <p class="muted" style="font-size:12px; margin-top:10px;">Summaries are simplified for awareness. For official records, consult DHM and disaster authorities.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Downloadable reports</h2>
+              <p>Export demo data for planning or presentations</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="cards" style="margin-bottom:0;">
+              <div class="card">
+                <div class="card-label">Station readings (CSV)</div>
+                <p class="muted" style="font-size:13px; margin:8px 0 14px;">Current demo readings for all monitored stations.</p>
+                <button class="btn btn-outline" onclick="downloadStations()">Download CSV</button>
+              </div>
+              <div class="card">
+                <div class="card-label">Monthly rainfall (CSV)</div>
+                <p class="muted" style="font-size:13px; margin:8px 0 14px;">Sample monthly rainfall distribution used in charts.</p>
+                <button class="btn btn-outline" onclick="downloadRainfall()">Download CSV</button>
+              </div>
+              <div class="card">
+                <div class="card-label">Situation report (TXT)</div>
+                <p class="muted" style="font-size:13px; margin:8px 0 14px;">A plain-text summary report with demo station status.</p>
+                <button class="btn btn-outline" onclick="downloadReport()">Download report</button>
+              </div>
+              <div class="card">
+                <div class="card-label">Note</div>
+                <p class="muted" style="font-size:13px; margin-top:8px;">All downloads are clearly labeled as demo/simulated data.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">FloodGuard AI &bull; Flood prediction and early warning concept for Nepal &bull; Demo prototype</footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    var MONTHLY_RAIN = [
+      { month: "Jan", mm: 18 }, { month: "Feb", mm: 24 }, { month: "Mar", mm: 32 },
+      { month: "Apr", mm: 58 }, { month: "May", mm: 120 }, { month: "Jun", mm: 260 },
+      { month: "Jul", mm: 480 }, { month: "Aug", mm: 420 }, { month: "Sep", mm: 210 },
+      { month: "Oct", mm: 60 }, { month: "Nov", mm: 12 }, { month: "Dec", mm: 10 }
+    ];
+    var WEEKLY_RAIN = [
+      { day: "Mon", mm: 12 }, { day: "Tue", mm: 28 }, { day: "Wed", mm: 46 },
+      { day: "Thu", mm: 35 }, { day: "Fri", mm: 64 }, { day: "Sat", mm: 92 }, { day: "Sun", mm: 71 }
+    ];
+    var RIVER_HISTORY = [
+      { time: "02:00", koshi: 4.8, narayani: 7.2, karnali: 8.8 },
+      { time: "04:00", koshi: 5.0, narayani: 7.4, karnali: 9.0 },
+      { time: "06:00", koshi: 5.2, narayani: 7.6, karnali: 9.2 },
+      { time: "08:00", koshi: 5.3, narayani: 7.7, karnali: 9.4 },
+      { time: "10:00", koshi: 5.5, narayani: 7.8, karnali: 9.5 },
+      { time: "12:00", koshi: 5.6, narayani: 7.9, karnali: 9.7 },
+      { time: "14:00", koshi: 5.8, narayani: 7.9, karnali: 9.8 }
+    ];
+    var FLOOD_HISTORY = [
+      { year: 2017, location: "Terai plains (multiple districts)", river: "Koshi/Narayani systems", impact: "Widespread flooding affected homes, roads and farmland.", severity: "Critical" },
+      { year: 2019, location: "Kailali / Kanchanpur", river: "Karnali/Mohana", impact: "Flash flooding displaced families and damaged infrastructure.", severity: "High" },
+      { year: 2020, location: "Sindhupalchok / Myagdi", river: "Local river systems", impact: "Landslide-triggered floods caused local damage.", severity: "High" },
+      { year: 2021, location: "Melamchi area", river: "Melamchi River", impact: "Destructive flood event impacted settlements and bridges.", severity: "Critical" },
+      { year: 2024, location: "Kathmandu Valley", river: "Bagmati/Bishnumati", impact: "Urban flooding caused transport disruption and property damage.", severity: "Moderate" }
+    ];
+
+    function renderBarChart(containerId, data, labelKey, valueKey, maxVal, color) {
+      var el = document.getElementById(containerId);
+      var html = "";
+      for (var i = 0; i < data.length; i++) {
+        var d = data[i];
+        var h = Math.max((d[valueKey] / maxVal) * 100, 1);
+        html += '<div class="bar-wrap">';
+        html += '  <div class="bar-value">' + d[valueKey] + '</div>';
+        html += '  <div class="bar" style="height:' + h + '%; background:' + color + ';"></div>';
+        html += '  <div class="bar-label">' + d[labelKey] + '</div>';
+        html += '</div>';
+      }
+      el.innerHTML = html;
+    }
+
+    function renderRiverHistory() {
+      var tbody = document.getElementById("riverHistoryTable");
+      var html = "";
+      for (var i = 0; i < RIVER_HISTORY.length; i++) {
+        var r = RIVER_HISTORY[i];
+        html += "<tr><td>" + r.time + "</td><td>" + r.koshi.toFixed(1) + "</td><td>" + r.narayani.toFixed(1) + "</td><td>" + r.karnali.toFixed(1) + "</td></tr>";
+      }
+      tbody.innerHTML = html;
+    }
+
+    function renderHistoryTable() {
+      var year = document.getElementById("yearFilter").value;
+      var tbody = document.getElementById("historyTable");
+      var html = "";
+      for (var i = 0; i < FLOOD_HISTORY.length; i++) {
+        var e = FLOOD_HISTORY[i];
+        if (year !== "All" && String(e.year) !== year) continue;
+        html += "<tr>";
+        html += "<td><strong style='color:#fff;'>" + e.year + "</strong></td>";
+        html += "<td>" + e.location + "</td>";
+        html += "<td class='muted'>" + e.river + "</td>";
+        html += "<td>" + e.impact + "</td>";
+        html += '<td><span class="' + riskClass(e.severity) + '">' + e.severity + '</span></td>';
+        html += "</tr>";
+      }
+      tbody.innerHTML = html;
+    }
+
+    function downloadFile(filename, content, type) {
+      var blob = new Blob([content], { type: type });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadStations() {
+      var lines = ["station_id,station,river,district,province,water_level_m,danger_level_m,rainfall_24h_mm,trend,risk,status,last_updated,data_type"];
+      for (var i = 0; i < STATIONS.length; i++) {
+        var s = STATIONS[i];
+        lines.push([s.id, s.name, s.river, s.district, s.province, s.level, s.danger, s.rain, s.trend, getRisk(s), s.status, s.updated, "DEMO/SIMULATED"].join(","));
+      }
+      downloadFile("floodguard-stations-demo.csv", lines.join("\n"), "text/csv");
+    }
+
+    function downloadRainfall() {
+      var lines = ["month,rainfall_mm,year,data_type"];
+      for (var i = 0; i < MONTHLY_RAIN.length; i++) {
+        lines.push([MONTHLY_RAIN[i].month, MONTHLY_RAIN[i].mm, 2026, "DEMO/SIMULATED"].join(","));
+      }
+      downloadFile("floodguard-monthly-rainfall-demo.csv", lines.join("\n"), "text/csv");
+    }
+
+    function downloadReport() {
+      var lines = [];
+      lines.push("FLOODGUARD AI - SITUATION REPORT (DEMO DATA)");
+      lines.push("=============================================");
+      lines.push("Generated: 2026-12-22 14:25 NPT");
+      lines.push("Data notice: All values in this report are SIMULATED DEMO DATA.");
+      lines.push("");
+      lines.push("STATION SUMMARY");
+      lines.push("---------------");
+      for (var i = 0; i < STATIONS.length; i++) {
+        var s = STATIONS[i];
+        lines.push("- " + s.name + " (" + s.river + ", " + s.district + "): level " + s.level + "m / danger " + s.danger + "m, rainfall " + s.rain + "mm, trend " + s.trend + ", risk " + getRisk(s) + ", sensor " + s.status);
+      }
+      lines.push("");
+      lines.push("NOTABLE FLOOD EVENTS (REFERENCE)");
+      lines.push("--------------------------------");
+      for (var j = 0; j < FLOOD_HISTORY.length; j++) {
+        var e = FLOOD_HISTORY[j];
+        lines.push("- " + e.year + " | " + e.location + " | " + e.river + " | " + e.severity + " | " + e.impact);
+      }
+      lines.push("");
+      lines.push("This report is for demonstration of the FloodGuard AI platform only.");
+      downloadFile("floodguard-situation-report-demo.txt", lines.join("\n"), "text/plain");
+    }
+
+    function initHistory() {
+      renderBarChart("monthlyChart", MONTHLY_RAIN, "month", "mm", 500, "linear-gradient(180deg,#5bb3ff,#2a7fd6)");
+      renderBarChart("weeklyChart", WEEKLY_RAIN, "day", "mm", 100, "linear-gradient(180deg,#5bb3ff,#2a7fd6)");
+      renderRiverHistory();
+
+      // Year filter
+      var sel = document.getElementById("yearFilter");
+      for (var i = 0; i < FLOOD_HISTORY.length; i++) {
+        var y = String(FLOOD_HISTORY[i].year);
+        var exists = false;
+        for (var k = 0; k < sel.options.length; k++) if (sel.options[k].value === y) exists = true;
+        if (!exists) {
+          var opt = document.createElement("option");
+          opt.value = y; opt.textContent = y;
+          sel.appendChild(opt);
+        }
+      }
+      sel.addEventListener("change", renderHistoryTable);
+      renderHistoryTable();
+    }
+
+    document.addEventListener("DOMContentLoaded", initHistory);
+  </script>
+</body>
+</html>

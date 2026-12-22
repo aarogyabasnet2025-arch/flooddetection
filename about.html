@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - FloodGuard AI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">&#9875;</div>
+        <div>
+          <h1>FloodGuard AI</h1>
+          <p>Nepal Early Warning</p>
+        </div>
+      </div>
+      <div class="nav-label">Platform</div>
+      <nav class="nav">
+        <a href="index.html">Dashboard</a>
+        <a href="monitoring.html">Flood Monitoring</a>
+        <a href="prediction.html">AI Prediction</a>
+        <a href="map.html">Live Flood Map</a>
+        <a href="alerts.html">Alert System <span class="badge">2 active</span></a>
+        <a href="history.html">Historical Data</a>
+        <a href="about.html" class="active">About</a>
+      </nav>
+      <div class="sidebar-note">
+        <strong>Demo data mode</strong>
+        This website is a working frontend prototype using simulated data.
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="mobile-header">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+        <div class="m-title">FloodGuard AI</div>
+        <div style="font-size:12px;color:#6ee7b7;">Demo mode</div>
+      </div>
+
+      <header class="topbar">
+        <div>
+          <div class="tagline">About the project</div>
+          <div class="sub">Purpose, approach and safety information</div>
+        </div>
+        <div class="topbar-right">
+          <div>Last data refresh (demo)</div>
+          <div class="time">2026-12-22 14:22 NPT <span class="status-pill">Platform operational</span></div>
+        </div>
+      </header>
+
+      <main class="content">
+        <p class="page-label">About the project</p>
+        <h2 class="page-title">About FloodGuard AI</h2>
+        <p class="page-desc">FloodGuard AI is a concept platform designed to support flood preparedness and early warning in Nepal by bringing together river monitoring, weather context and risk assessment in one clear dashboard.</p>
+
+        <div class="demo-banner">
+          <strong>Demo data:</strong> This website is a working frontend prototype using simulated data. It demonstrates how a flood early-warning platform could look and function; it is not an official warning system.
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Our mission</h2>
+                <p>Why FloodGuard AI exists</p>
+              </div>
+            </div>
+            <div class="panel-body" style="color:#c9daef; font-size:15px; line-height:1.8;">
+              <p style="margin-bottom:14px;">Nepal faces recurring flood risk every monsoon season, especially across the Terai plains and river valleys. Floods can develop quickly, and timely, clear information can save lives and reduce damage.</p>
+              <p style="margin-bottom:14px;"><strong style="color:#fff;">FloodGuard AI</strong> aims to make flood risk easier to understand by combining key signals &mdash; rainfall, river levels, rate of rise and weather forecasts &mdash; into a single, accessible view for communities, local authorities and responders.</p>
+              <p>The platform is built around three principles: <strong style="color:#fff;">clarity</strong> (simple risk levels and actionable guidance), <strong style="color:#fff;">transparency</strong> (clear about what is measured vs. predicted), and <strong style="color:#fff;">preparedness</strong> (help people act before water reaches dangerous levels).</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Built for Nepal</h2>
+                <p>Focused on major river basins</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <p style="color:#c9daef; margin-bottom:16px;">Focused on Nepal's major river basins including Koshi, Narayani, Karnali, Bagmati and West Rapti, with room to expand to more stations and communities.</p>
+              <ul class="check-list">
+                <li>River basin monitoring</li>
+                <li>Community-focused alerts</li>
+                <li>Clear risk communication</li>
+                <li>Simple, actionable safety guidance</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>How flood prediction works</h2>
+              <p>A simple view of the process</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="cards" style="margin-bottom:16px;">
+              <div class="card">
+                <div class="card-label" style="color:#7fc0ff; font-weight:bold;">1. Sense</div>
+                <p style="color:#d7e8ff; font-size:14px; margin-top:8px;">Sensors and weather sources measure rainfall, river water levels and conditions near rivers.</p>
+              </div>
+              <div class="card">
+                <div class="card-label" style="color:#7fc0ff; font-weight:bold;">2. Monitor</div>
+                <p style="color:#d7e8ff; font-size:14px; margin-top:8px;">Readings are tracked over time to spot rising water, fast increases and warning-threshold crossings.</p>
+              </div>
+              <div class="card">
+                <div class="card-label" style="color:#7fc0ff; font-weight:bold;">3. Assess risk</div>
+                <p style="color:#d7e8ff; font-size:14px; margin-top:8px;">A risk model combines factors (rainfall, level, rise rate, soil saturation, forecast) to estimate flood risk.</p>
+              </div>
+              <div class="card">
+                <div class="card-label" style="color:#7fc0ff; font-weight:bold;">4. Warn & act</div>
+                <p style="color:#d7e8ff; font-size:14px; margin-top:8px;">Clear alerts and guidance are shared so communities and responders can prepare and evacuate when needed.</p>
+              </div>
+            </div>
+            <div class="info-box">
+              <strong style="color:#fff;">About the "AI" in FloodGuard AI:</strong> In a production system, machine-learning models can learn patterns from past flood events and local conditions to improve predictions. In this prototype, the prediction page uses a transparent, weighted demo formula to show how such a system would behave. Any real deployment must use validated models, quality-controlled data and expert review.
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2-equal">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Key features</h2>
+                <p>What this platform brings together</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <ul class="check-list">
+                <li>Real-time-style river level & rainfall monitoring</li>
+                <li>Explainable flood risk prediction interface</li>
+                <li>Interactive map of stations and risk areas</li>
+                <li>Alert management and notification workflow</li>
+                <li>Rainfall and river trend visualizations</li>
+                <li>Action-oriented safety guidance</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Flood safety information</h2>
+                <p>General guidance for communities</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="info-box" style="margin-bottom:12px;">
+                <strong style="color:#fff;">Before a flood</strong>
+                <p style="margin-top:6px; font-size:13px; color:#c9daef;">Know your local risk and evacuation routes. Keep an emergency kit ready (water, food, medicines, torch, documents). Store valuables higher up.</p>
+              </div>
+              <div class="info-box" style="margin-bottom:12px;">
+                <strong style="color:#fff;">During a flood</strong>
+                <p style="margin-top:6px; font-size:13px; color:#c9daef;">Move to higher ground. Do not walk, swim or drive through flood water. Follow instructions from local authorities and disaster teams.</p>
+              </div>
+              <div class="info-box" style="margin-bottom:12px;">
+                <strong style="color:#fff;">After a flood</strong>
+                <p style="margin-top:6px; font-size:13px; color:#c9daef;">Return only when authorities say it is safe. Avoid damaged bridges and roads. Drink safe water and watch for waterborne illness.</p>
+              </div>
+              <div class="warn-box">
+                <strong>For real emergencies in Nepal:</strong> contact local authorities and emergency services. Follow official warnings from DHM and NDRRMA.
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">FloodGuard AI &bull; Flood prediction and early warning concept for Nepal &bull; Demo prototype</footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

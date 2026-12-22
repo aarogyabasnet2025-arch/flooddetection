@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FloodGuard AI - Flood Prediction & Early Warning for Nepal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">&#9875;</div>
+        <div>
+          <h1>FloodGuard AI</h1>
+          <p>Nepal Early Warning</p>
+        </div>
+      </div>
+      <div class="nav-label">Platform</div>
+      <nav class="nav">
+        <a href="index.html" class="active">Dashboard</a>
+        <a href="monitoring.html">Flood Monitoring</a>
+        <a href="prediction.html">AI Prediction</a>
+        <a href="map.html">Live Flood Map</a>
+        <a href="alerts.html">Alert System <span class="badge">2 active</span></a>
+        <a href="history.html">Historical Data</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="sidebar-note">
+        <strong>Demo data mode</strong>
+        This prototype uses simulated readings to demonstrate the platform. It is not connected to live sensors.
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="mobile-header">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">&#9776;</button>
+        <div class="m-title">FloodGuard AI</div>
+        <div style="font-size:12px;color:#6ee7b7;">Demo mode</div>
+      </div>
+
+      <header class="topbar">
+        <div>
+          <div class="tagline">AI-powered flood preparedness for Nepal</div>
+          <div class="sub">Monitoring rivers, rainfall and risk in one place</div>
+        </div>
+        <div class="topbar-right">
+          <div>Last data refresh (demo)</div>
+          <div class="time">2026-12-22 14:22 NPT <span class="status-pill">Platform operational</span></div>
+        </div>
+      </header>
+
+      <main class="content">
+        <p class="page-label">National situational overview</p>
+        <h2 class="page-title">Flood Dashboard</h2>
+        <p class="page-desc">Real-time-style overview of flood risk across monitored rivers in Nepal. This dashboard helps spot rising danger early and support preparedness.</p>
+
+        <div class="demo-banner">
+          <strong>Demo data:</strong> Readings, forecasts and alerts shown here are simulated for demonstration. Connect field sensors and a validated model to use this platform operationally.
+        </div>
+
+        <div class="cards">
+          <div class="card orange">
+            <div class="card-label">Current flood risk (national)</div>
+            <div class="card-value" id="statRisk">High</div>
+            <div class="card-note">Based on highest-risk monitored stations</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Average rainfall (24h)</div>
+            <div class="card-value" id="statRain">63 <span>mm</span></div>
+            <div class="card-note">Across monitored stations</div>
+          </div>
+          <div class="card orange">
+            <div class="card-label">Highest river level</div>
+            <div class="card-value" id="statLevel">9.8 <span>m</span></div>
+            <div class="card-note" id="statLevelNote">Karnali River - Karnali Barrage</div>
+          </div>
+          <div class="card danger">
+            <div class="card-label">Active alerts</div>
+            <div class="card-value" id="statAlerts">2</div>
+            <div class="card-note" id="statSensors">6/8 sensors online</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>River water levels (today)</h2>
+                <p>Sample readings from key stations (meters, demo)</p>
+              </div>
+              <a class="btn btn-outline" href="monitoring.html">View monitoring</a>
+            </div>
+            <div class="panel-body" id="riverLevelsChart">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Weather snapshot</h2>
+                <p>Sample conditions for context (demo)</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="info-box" style="margin-bottom:14px;">
+                <div style="font-size:28px; font-weight:bold; color:#fff;">24&#176;C</div>
+                <div style="color:#9bb5d6;">Light to moderate rain &bull; Central / Terai</div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="info-box"><div class="muted" style="font-size:12px;">Humidity</div><div style="font-size:20px;font-weight:bold;color:#fff;">82%</div></div>
+                <div class="info-box"><div class="muted" style="font-size:12px;">Wind</div><div style="font-size:20px;font-weight:bold;color:#fff;">12 km/h</div></div>
+                <div class="info-box"><div class="muted" style="font-size:12px;">Feels like</div><div style="font-size:20px;font-weight:bold;color:#fff;">27&#176;C</div></div>
+                <div class="info-box"><div class="muted" style="font-size:12px;">24h forecast rain</div><div style="font-size:20px;font-weight:bold;color:#fff;">60-90 mm</div></div>
+              </div>
+              <p style="margin-top:14px; font-size:13px; color:#9bb5d6; line-height:1.6;"><strong style="color:#d7e8ff;">Outlook:</strong> Monsoon moisture remains active over eastern and western Terai. Isolated heavy rainfall may raise river levels over the next 24 hours.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Recent alerts</h2>
+                <p>Latest warnings and watches</p>
+              </div>
+              <a class="btn btn-outline" href="alerts.html">All alerts</a>
+            </div>
+            <div class="panel-body" id="recentAlerts">
+              <!-- Filled by JS -->
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Rainfall this week</h2>
+                <p>Daily rainfall (mm, demo)</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="bar-chart" id="rainChart">
+                <!-- Filled by JS -->
+              </div>
+              <p class="muted" style="font-size:12px; margin-top:10px;">Sample 7-day rainfall values for demonstration.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Monitored stations at a glance</h2>
+              <p>Key river stations and their current demo status</p>
+            </div>
+            <a class="btn btn-outline" href="map.html">Open map</a>
+          </div>
+          <div class="panel-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Station</th>
+                    <th>River</th>
+                    <th>Water Level</th>
+                    <th>Rainfall 24h</th>
+                    <th>Trend</th>
+                    <th>Risk</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="stationTableBody">
+                  <!-- Filled by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        FloodGuard AI &bull; Flood prediction and early warning concept for Nepal &bull; Demo prototype
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Dashboard page script (simple and readable)
+    function initDashboard() {
+      // Calculate summary numbers
+      var totalRain = 0;
+      var highest = STATIONS[0];
+      var onlineCount = 0;
+      var highestRisk = "Low";
+      var riskRank = { Low: 0, Moderate: 1, High: 2, Critical: 3 };
+
+      for (var i = 0; i < STATIONS.length; i++) {
+        var s = STATIONS[i];
+        var r = getRisk(s);
+        s._risk = r;
+        totalRain += s.rain;
+        if (s.status === "online") onlineCount++;
+        if (s.level / s.danger > highest.level / highest.danger) highest = s;
+        if (riskRank[r] > riskRank[highestRisk]) highestRisk = r;
+      }
+
+      var avgRain = Math.round(totalRain / STATIONS.length);
+      document.getElementById("statRisk").textContent = highestRisk;
+      document.getElementById("statRain").innerHTML = avgRain + ' <span>mm</span>';
+      document.getElementById("statLevel").innerHTML = highest.level.toFixed(1) + ' <span>m</span>';
+      document.getElementById("statLevelNote").textContent = highest.river + " - " + highest.name;
+      var activeAlerts = ALERTS.filter(function(a){ return a.status === "Active"; }).length;
+      document.getElementById("statAlerts").textContent = activeAlerts;
+      document.getElementById("statSensors").textContent = onlineCount + "/" + STATIONS.length + " sensors online";
+
+      // Color the risk card
+      var riskCard = document.getElementById("statRisk").parentElement;
+      riskCard.className = "card " + (highestRisk === "Critical" ? "danger" : highestRisk === "High" ? "orange" : highestRisk === "Moderate" ? "warn" : "good");
+
+      // River level bars
+      var chart = document.getElementById("riverLevelsChart");
+      var maxLevel = 12;
+      var html = "";
+      var showStations = STATIONS.slice(0, 6);
+      for (var j = 0; j < showStations.length; j++) {
+        var st = showStations[j];
+        var risk = getRisk(st);
+        var pct = Math.min((st.level / maxLevel) * 100, 100);
+        var dangerPct = Math.min((st.danger / maxLevel) * 100, 100);
+        var fillClass = risk === "Critical" ? "critical" : risk === "High" ? "high" : risk === "Moderate" ? "moderate" : "low";
+        html += '<div class="level-row">';
+        html += '  <div class="level-top"><span style="color:#e6effb;">' + st.river + ' <span class="muted" style="font-size:12px;">(' + st.name + ')</span></span>';
+        html += '  <span><strong style="color:#fff;">' + st.level.toFixed(1) + ' m</strong> <span class="muted">/ ' + st.danger.toFixed(1) + ' m danger</span></span></div>';
+        html += '  <div class="level-track" style="position:relative;">';
+        html += '    <div class="level-fill ' + fillClass + '" style="width:' + pct + '%"></div>';
+        html += '    <div style="position:absolute;left:' + dangerPct + '%;top:-2px;bottom:-2px;width:2px;background:#f87171;opacity:0.8;" title="Danger level"></div>';
+        html += '  </div>';
+        html += '</div>';
+      }
+      html += '<p class="muted" style="font-size:12px;margin-top:8px;">Red marker shows danger level. Bar color reflects current risk (demo data).</p>';
+      chart.innerHTML = html;
+
+      // Recent alerts
+      var alertsEl = document.getElementById("recentAlerts");
+      var ahtml = "";
+      var showAlerts = ALERTS.slice(0, 3);
+      for (var k = 0; k < showAlerts.length; k++) {
+        var a = showAlerts[k];
+        ahtml += '<div class="alert-item">';
+        ahtml += '  <div class="alert-top"><h3>' + a.title + '</h3><span class="' + riskClass(a.severity) + '">' + a.severity + '</span></div>';
+        ahtml += '  <p>' + a.message + '</p>';
+        ahtml += '  <div class="alert-meta">' + a.location + ' &bull; ' + a.time + ' &bull; ' + a.status + '</div>';
+        ahtml += '</div>';
+      }
+      alertsEl.innerHTML = ahtml;
+
+      // Rainfall bar chart
+      var rainData = [
+        { day: "Mon", mm: 12 }, { day: "Tue", mm: 28 }, { day: "Wed", mm: 46 },
+        { day: "Thu", mm: 35 }, { day: "Fri", mm: 64 }, { day: "Sat", mm: 92 }, { day: "Sun", mm: 71 }
+      ];
+      var maxRain = 100;
+      var rhtml = "";
+      for (var m = 0; m < rainData.length; m++) {
+        var d = rainData[m];
+        var h = Math.round((d.mm / maxRain) * 100);
+        rhtml += '<div class="bar-wrap">';
+        rhtml += '  <div class="bar-value">' + d.mm + '</div>';
+        rhtml += '  <div class="bar" style="height:' + h + '%"></div>';
+        rhtml += '  <div class="bar-label">' + d.day + '</div>';
+        rhtml += '</div>';
+      }
+      document.getElementById("rainChart").innerHTML = rhtml;
+
+      // Station table
+      var tbody = document.getElementById("stationTableBody");
+      var thtml = "";
+      for (var t = 0; t < STATIONS.length; t++) {
+        var st2 = STATIONS[t];
+        var risk2 = getRisk(st2);
+        var trendIcon = st2.trend === "rising" ? "&#8593;" : st2.trend === "falling" ? "&#8595;" : "&#8594;";
+        var trendColor = st2.trend === "rising" ? "#fdba74" : st2.trend === "falling" ? "#6ee7b7" : "#9bb5d6";
+        var statusColor = st2.status === "online" ? "#6ee7b7" : st2.status === "maintenance" ? "#fde047" : "#fca5a5";
+        thtml += '<tr>';
+        thtml += '  <td><strong style="color:#fff;">' + st2.name + '</strong><div class="muted" style="font-size:12px;">' + st2.district + ', ' + st2.province + '</div></td>';
+        thtml += '  <td>' + st2.river + '</td>';
+        thtml += '  <td><strong style="color:#fff;">' + st2.level.toFixed(1) + ' m</strong> <span class="muted">/ ' + st2.danger.toFixed(1) + ' m</span></td>';
+        thtml += '  <td>' + st2.rain + ' mm</td>';
+        thtml += '  <td style="color:' + trendColor + ';">' + trendIcon + ' ' + st2.trend + '</td>';
+        thtml += '  <td><span class="' + riskClass(risk2) + '">' + risk2 + '</span></td>';
+        thtml += '  <td style="color:' + statusColor + ';">' + st2.status + '</td>';
+        thtml += '</tr>';
+      }
+      tbody.innerHTML = thtml;
+    }
+
+    document.addEventListener("DOMContentLoaded", initDashboard);
+  </script>
+</body>
+</html>
